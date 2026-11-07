@@ -24,7 +24,7 @@ ou
 $ tex package.ins
 pour générer package.sty]
 
-babel (=base) (1)(2)=[v26.9-2026/06](requiert docstrip v2.3c ou sup.?),
+babel (=base) (1)(2)=[v26.15-2026/10] (requiert docstrip v2.3c ou sup.),
 ---bigfoot (fourni perpage) (1) (est remplacé par footmisc),
 caption (1)(2)=[2023/10],
 enumitem (1)=[v3.11-2025/02],
@@ -35,11 +35,11 @@ glossaries-extra (1)(2)=[v2.1-2026/04]
 glossaries-english (2)=[v1-2014/11] (non obligatoire)
 glossaries-french (2)=[v1-2014/11] (non obligatoire)
 glossaries-german (2)=[v1-2014/11] (non obligatoire)
-hyperref (1)(2)=[v7.01r-2026/06] (remplace url)
+hyperref (1)(2)=[v7.01t-2026/11] (remplace url)
 idxlayout (1) (for KOMA-Script),
 imakeidx (1),
-koma-script (1),(2)=[v3.49.2-2026/02],
-menukeys (1)(2)=[v1.6.3-2026/05],
+koma-script (1),(2)=[v3.49.3-2026/10],
+menukeys (1)(2)=[v1.6.4-2026/09],
 mfirstuc (2)=[v2.09-2025/04](requit par glossaries)
 ---picins (2)=[1995] (est remplacé par wrapfig2),
 tabularray (1)(2)=[v2025C-2025/11/27] (remplace tabular et array),
