@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           sudo apt update
-          sudo apt install texlive-latex-base texlive-latex-recommended texlive-latex-extra hevea texlive-lang-french xindy texlive-fonts-extra texlive-science pandoc
+          sudo apt install texlive-latex-base texlive-latex-recommended texlive-latex-extra hevea texlive-lang-french texlive-lang-german xindy texlive-fonts-extra texlive-science pandoc
           wget http://mirrors.ctan.org/macros/latex209/contrib/picins.zip
           unzip picins.zip
           mkdir -p ~/texmf/tex/latex
