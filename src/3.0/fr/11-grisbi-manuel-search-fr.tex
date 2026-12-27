@@ -5,15 +5,270 @@
 % $Id : grisbi-manuel-search.tex, v 0.6.0 2011/11/17 Jean-Luc Duflot
 % $Id : grisbi-manuel-search.tex, v 0.8.9 2012/04/27 Jean-Luc Duflot
 % $Id : grisbi-manuel-search.tex, v 1.0 2014/02/12 Jean-Luc Duflot
+% $Id : 11-grisbi-manuel-search-fr.tex, v 3.0 2026/09 Dominique Brochard
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Recherches\label{search} }
+\chapter{Recherches\label{search}}
 
-Vous pouvez avoir besoin de consulter une opération plus ou moins récente. Pour cela, Grisbi propose plusieurs méthodes de recherche d'opérations.
+Vous pouvez avoir besoin de consulter une ou plusieurs opérations plus ou moins récentes. Pour cela, Grisbi possède plusieurs outils de recherche et de tri selon les onglets, listés ci-dessous:
+
+\begin{itemize}
+	\item onglet \menus{Comptes}:
+		\begin{itemize}
+			\item Barre de menu: \menus{Éditer - Rechercher} (\keys{Ctrl+F}), section \vref{search-menubar-accounts} \menus{Rechercher dans l'onglet Comptes};
+			\item Barre d'outils: \menus{Rechercher}, section \vref{search-account-toolbar} \menus{Rechercher dans la barre d'outils des comptes};
+			\item Tris, section \vref{search-sort} \menus{Outil de tri};
+		\end{itemize}
+	\item onglet \menus{Échéancier}:
+		\begin{itemize}
+			\item Recherche directe dans les dates de l'échéancier, section \vref{search-direct} \menus{Recherche directe};
+			\item Tris, section \vref{search-sort} \menus{Outil de tri}; 
+		\end{itemize}
+	\item onglet \menus{Tiers}:
+		\begin{itemize}
+			\item Barre de menu: \menus{Éditer - Rechercher} (\keys{Ctrl+F}), section \vref{search-menubar-othertabs} \menus{Rechercher dans les onglets Tiers, Catégories et Imputations budgétaires};
+			\item Recherche directe dans les tiers, section \vref{search-direct} \menus{Recherche directe};
+		\end{itemize}
+	\item onglet \menus{Simulateur de crédit}:
+		\begin{itemize}
+			\item Recherche directe dans les tiers, section \vref{search-direct} \menus{Recherche directe};
+		\end{itemize}
+	\item onglet \menus{Catégories}:
+		\begin{itemize}
+			\item Barre de menu: \menus{Éditer - Rechercher} (\keys{Ctrl+F}), section \vref{search-menubar-othertabs} \menus{Outil \menus{Rechercher} simplifié dans les tiers, sous-catégories ou sous-imputations budgétaires};
+			\item Recherche directe dans les catégories, section \vref{search-direct} \menus{Recherche directe};
+		\end{itemize}
+	\item onglet \menus{Imputations budgétaires}:
+		\begin{itemize}
+			\item Barre de menu: \menus{Éditer - Rechercher} (\keys{Ctrl+F}), section \vref{search-menubar-othertabs} \menus{Rechercher dans les tiers, sous-catégories ou sous-imputations budgétaires};
+			\item Recherche directe dans les imputations budgétaires, section \vref{search-direct} \menus{Recherche directe};
+		\end{itemize}
+	\item onglet \menus{États}:
+		\begin{itemize}
+			\item Barre de menu: \menus{Éditer - Rechercher} (\keys{Ctrl+F});
+			\item Sélectionner \menus{Nouvel état} puis choisir l'état pré-formaté {Rechercher};
+			\item[] (voir la section \vref{search-report} \menus{Recherche par état}).
+		\end{itemize}
+\end{itemize}
 
 
-\section{Recherche dans les listes d'opérations et d'opérations planifiées\label{search-list} }
+\begin{figure}[hbtp]
+	\vspace{5mm}
+	\centering						% centering the floating figure in the "wrap"
+	\includegraphics[width=.95\textwidth]{image/screenshot/search_alltools}
+	\vspace{5pt}					% space between the floating and the caption below the floating
+	\captionsetup{
+		type=figure%				% define "figure" or "table" type, mandatory
+		%name=Fig.%					% rename label caption, default="Figure" (or "Table")
+		%labelsep=newline			% define the separator between the label and the caption text
+	}
+	\caption{Synthèse des outils de recherche}	% \caption is mandatory to reference a figure in lof
+	%\vspace{30pt}					% space below the caption
+	\label{search_alltools}
+	\vspace{10mm}
+\end{figure}
 
+\begin{center}
+\begin{tblr}{%
+	hlines,
+	vlines,
+	colspec={Q[2.5cm,c] Q[2cm,c] Q[2cm,c] Q[2cm,c] Q[2cm,c] Q[2cm,c] Q[2cm,c]},
+	rowspec={Q[2.5em,m] Q[2.5em,m] Q[2.5em,m] Q[2.5em,m] Q[2.5em,m] Q[2.5em,m] Q[2.5em,m] Q[2.5em,m]},
+	abovesep=6pt,											% sep above row, default=2pt
+	cell{2}{2}={bg=blue!56!cyan!75!white},					% No 1.1: blue color with 75% white
+	cell{4,6,7}{2}={bg=cyan!76!blue!50!white},				% No 1.2: light blue with 50% white
+	cell{3-7}{3}={bg=orange!93!white!93!black!50!white},	% No 2: orange color with 50% white
+	cell{2}{4}={bg=green!59!gray!96!red!70!white},			% No 3: green color with 50% white
+	cell{2,3}{5}={bg=magenta!50!white},						% No 4: magenta color with 50% white
+	cell{8}{2,6}={bg=red!50!white},							% No 5: red color with 50% white
+	}
+									  & \menus{Éditer - Rechercher (Ctrl+F)} 	& Recherche directe		& Barre d'outils				& Tris					& Recherche par état	\\
+	\menus{Comptes}					  & \vref{search-menubar-accounts}	& \textsf{\textbf{X}}	&\vref{search-account-toolbar}	& \vref{search-sort} 	& \textsf{\textbf{X}}	\\
+	\menus{Échéancier} 				  & \textsf{\textbf{X}}				& \vref{search-direct}	& \textsf{\textbf{X}}			& \vref{search-sort}	& \textsf{\textbf{X}}	\\
+	\menus{Tiers}					  & \vref{search-menubar-othertabs}	& \vref{search-direct}	& \textsf{\textbf{X}} 			& \textsf{\textbf{X}} 	& \textsf{\textbf{X}}	\\
+	\menus{Simulateur\\de crédit}	  & \textsf{\textbf{X}}				& \vref{search-direct}	& \textsf{\textbf{X}}			& \textsf{\textbf{X}} 	& \textsf{\textbf{X}}	\\
+	\menus{Catégories}				  & \vref{search-menubar-othertabs}	& \vref{search-direct}	& \textsf{\textbf{X}}			& \textsf{\textbf{X}}	& \textsf{\textbf{X}}	\\
+	\menus{Imputations\\ budgétaires} & \vref{search-menubar-othertabs}	& \vref{search-direct}	& \textsf{\textbf{X}}			& \textsf{\textbf{X}}	& \textsf{\textbf{X}}	\\
+	\menus{États}					  & \vref{search-report}			& \textsf{\textbf{X}}	& \textsf{\textbf{X}}			& \textsf{\textbf{X}}	& \vref{search-report}	\\
+	%\hypersetup{linkcolor=azure9} : before \vref{xxx} to modify blue color link
+\end{tblr}
+
+\vspace{5mm}
+Tableau récapitulatif des différentes recherches possibles en fonction des onglets
+\end{center}
+
+
+\newpage
+\section{Outil \menus{Rechercher} de la barre de menu\label{search-menubar}}
+
+
+\subsection{Rechercher dans l'onglet \menus{Comptes}\label{search-menubar-accounts}}
+
+Vous pouvez accéder à l'outil de recherche principal par:
+\begin{itemize}
+	\item le menu \menus{Éditer - Rechercher} de la barre de menu,
+	\item le raccourci-clavier \keys{Ctrl+F},
+	\item un \cmds{clic droit} sur l'opération d'un compte puis un \cmds{clic gauche} sur \menus{Rechercher} dans le menu contextuel qui apparait.
+\end{itemize}
+
+Grisbi affiche alors la fenêtre suivante\refimage{search_menubar_accounts}:
+
+\vspace{2mm}
+\begin{figure}[H]
+	\centering						% centering the floating figure in the "wrap"
+	\includegraphics[width=.6\textwidth]{image/screenshot/search_menubar_accounts}
+	\vspace{5pt}					% space between the floating and the caption below the floating
+	\captionsetup{
+		type=figure%				% define "figure" or "table" type, mandatory
+		%name=Fig.%					% rename label caption, default="Figure" (or "Table")
+		%labelsep=newline			% define the separator between the label and the caption text
+	}
+	\caption{Outil de recherche complet de la barre de menu}	% \caption is mandatory to reference a figure in lof
+	%\vspace{30pt}					% space below the caption
+	\label{search_menubar_accounts}
+\end{figure}
+
+
+En haut, un champ vide permet de taper la \indexword{chaîne de caractères}\index{chaîne de caractères} alpha-numériques que vous recherchez, avec au minimum un (1) caractère.
+
+En dessous, une première liste de boutons donne le choix entre:
+\begin{itemize}
+	\item \menus{Rechercher dans les tiers} (sélectionné par défaut);
+	\item \menus{Rechercher dans les remarques};
+	\item \menus{Rechercher dans les tiers et les remarques};
+	\item \menus{Rechercher un montant}: la recherche d'une dépense sera précédée d'un signe \frquote{-}.
+	
+	Cela ouvre également une option supplémentaire de recherche de montant dans une plage que vous définissez.
+\end{itemize}
+
+Puis, suit une liste de cases à cocher avec plusieurs options:
+\begin{itemize}
+	\item soit \menus{Ignorer la case} (coché par défaut): permet l'insensibilité aux majuscules/minuscules,
+	\item soit \menus{Ignorer le signe}: quand \menus{Rechercher un montant} est sélectionné;
+	\item \menus{Rechercher dans les opérations archivées}: Grisbi ouvrira alors la ou les lignes d'archives;
+	\item \menus{Rechercher du plus récent au plus ancien} (coché par défaut).
+\end{itemize} 
+
+En cliquant sur le bouton \menus{Chercher} (en bas à droite), Grisbi affiche, selon les cas:
+\begin{itemize}
+	\item \menus{Aucun opération n'a été trouvée} quand aucun opération ne correspond à vos critères. La ligne au-dessous devient alors active et vous demande si vous désirez \menus{Continuer avec un autre compte} que vous pourrez choisir dans la liste déroulante;
+	\item \menus{1 opération a été trouvée}: celle-çi est alors surlignée en \colorbox[RGB]{245,155,155}{rose foncé};
+	\item x \menus{opérations ont été trouvées}: la première opération est alors surlignée en \colorbox[RGB]{245,155,155}{rose foncé} et les boutons \menus{Suivant} et \menus{Précédent} deviennent actifs, permettant de passer d'une opération trouvée à la suivante.
+\end{itemize}
+
+Le bouton \menus{Chercher} est modifié en \menus{Fermer}, vous permettant de clôturer la fenêtre de recherche.
+
+
+\subsection{Rechercher dans les onglets \menus{Tiers}, \menus{Catégories} et \menus{Imputations budgétaires}\label{search-menubar-othertabs}}
+
+L'outil est utilisé dans le cas d'une sélection de:
+\begin{itemize}
+	\item l'onglet \menus{Tiers} ou un tiers (recherche dans les tiers);
+	\item l'onglet \menus{Catégories} ou une (sous/)catégorie (recherche dans les sous-catégories);
+	\item l'onglet \menus{Imputations budgétaires} ou une (sous/)imputation budgétaire (recherche dans les sous-imputation budgétaires);
+\end{itemize}
+en passant par:
+\begin{itemize}
+	\item le menu \menus{Éditer - Rechercher} de la barre de menu,
+	\item le raccourci-clavier \keys{Ctrl+F},
+\end{itemize}
+
+Grisbi affiche alors la fenêtre simplifiée suivante\refimage{search_menubar_simple}:
+
+%\vspace{2mm}
+\begin{figure}[H]
+	\centering						% centering the floating figure in the "wrap"
+	\includegraphics[width=.6\textwidth]{image/screenshot/search_menubar_simple}
+	\vspace{5pt}					% space between the floating and the caption below the floating
+	\captionsetup{
+		type=figure%				% define "figure" or "table" type, mandatory
+		%name=Fig.%					% rename label caption, default="Figure" (or "Table")
+		%labelsep=newline			% define the separator between the label and the caption text
+	}
+	\caption{Exemple de fenêtre de recherche dans les tiers}	% \caption is mandatory to reference a figure in lof
+	%\vspace{30pt}					% space below the caption
+	\label{search_menubar_simple}
+\end{figure}
+
+En haut, un champ vide permet de taper la \indexword{chaîne de caractères}\index{chaîne de caractères} alpha-numériques que vous recherchez, avec au minimum un (1) caractère, ce qui dégrisera le bouton \menus{Rechercher} (en bas à droite).
+
+En dessous, une première liste de boutons donne le choix entre:
+\begin{itemize}
+	\item \menus{Rechercher des opérations par nom} (sélectionné par défaut);
+	\item \menus{Rechercher des opérations par montant}: la recherche d'un débit sera précédé d'un signe \frquote{-}. Cela ouvre également une option supplémentaire de recherche de montant dans une plage que vous définissez.
+\end{itemize}
+
+Puis, suit une liste de cases à cocher avec plusieurs options:
+\begin{itemize}
+	\item soit \menus{Ignorer la case} (coché par défaut): permet l'insensibilité aux majuscules/minuscules,
+	\item soit \menus{Ignorer le signe}: quand \menus{Rechercher des opérations par montant} est sélectionné;
+	\item \menus{Rechercher dans les opérations archivées} (coché par défaut): Grisbi ouvrira alors la ou les lignes d'archives;
+	\item \menus{Sauvegarder cette recherche}: permet de sauvegarder cette recherche comme nouvel état à la fermeture du fichier ou de Grisbi.
+\end{itemize}
+
+En cliquant sur le bouton \menus{Chercher} (en bas à droite), Grisbi crée un nouvel état \menus{Rechercher} et bascule sur ce nouvel état: le panneau des détails affiche les opérations correspondantes à cette recherche.
+
+\begin{itemize}
+	\item \textcolor{red}{TODO à compléter}
+	\item Recherche dans les tiers: dans les propriétés de l'état, le terme Tiers est en italique
+\end{itemize}
+
+
+\section{Recherche directe\label{search-direct}}
+
+Si vous recherchez une opération dont vous connaissez le tiers, la catégorie ou l'imputation budgétaire, procédez comme suit :
+
+\begin{itemize}
+	\item ouvrez l'onglet \menus{Échéancier}, \menus{Tiers}, \menus{Simulateur de crédits},\menus{Catégories} ou \menus{Imputations budgétaires} selon le cas;
+	\item sélectionnez une ligne quelconque;
+	\item tapez au clavier le ou les premiers caractères du tiers, catégorie ou imputation budgétaire recherché: ils s'affichent alors dans une petite fenêtre en bas et à droite du pavé des détails, et la sélection se place sur la ligne du terme recherché;
+	\item déroulez le contenu de cette sélection pour afficher ses opérations;
+	\item double-cliquez sur l'opération recherchée: la liste des opérations du compte concerné s'affiche, dans laquelle l'opération s'affiche sur \colorbox[RGB]{245,155,155}{fond rose foncé}.	 	 	 
+\end{itemize}
+
+%espace pour changement de thème
+\vspacepdf{2mm}
+
+Pour plus de détails, reportez-vous respectivement aux sections \vref{thirdparties-list}, \menus{Liste des tiers}, \vref{categories-list}, \menus{Liste des catégories et des sous-catégories}, ou \vref{budgetarylines-list}, \menus{Liste des imputations budgétaires} et suivantes.
+
+
+\section{\menus{Rechercher} avec la barre d'outils des comptes\label{search-account-toolbar}}
+
+La barre d'outils, au-dessus de la liste des opérations, affiche également un outil de recherche à sa droite (entouré en vert)\refimage{search_account_toolbar}.
+
+%\vspace{2mm}
+\begin{figure}[H]
+	\centering						% centering the floating figure in the "wrap"
+	\includegraphics[width=.8\textwidth]{image/screenshot/search_account_toolbar}
+	%\vspace{-15pt}					% space between the floating and the caption below the floating
+	\captionsetup{
+	type=figure%				% define "figure" or "table" type, mandatory
+	%name=Fig.%					% rename label caption, default="Figure" (or "Table")
+	%labelsep=newline			% define the separator between the label and the caption text
+	}
+	\caption{Outil de recherche de la barre d'outils des comptes}	% \caption is mandatory to reference a figure in lof
+	%\vspace{30pt}					% space below the caption
+	\label{search_account_toolbar}
+\end{figure}
+
+Vous devez taper un minimum de trois (3) caractères alpha-numériques dans le champ \menus{Rechercher} puis sélectionner un critère dans le menu déroulant à droite parmi:
+\begin{itemize}
+	\item le \menus{Nom du tiers};
+	\item la \menus{Remarque};
+	\item les \menus{Tiers et remarque} (par défaut);
+	\item l'\menus{Imputation budgétaire};
+	\item la \menus{Catégorie}.
+\end{itemize}
+
+La recherche ignore la casse et s'effectue \lang{uniquement} sur les opérations affichées dans la liste (voir la note ci-dessous). Le résultat affichera immédiatement les opérations correspondantes à vos critères.
+
+\vspace{2mm}
+\Note{}: pour une recherche dans les opérations rapprochées, vous devrez au préalable avoir cocher la case \menus{Montrer les opérations rapprochées} (ou \keys{Alt+R}).
+
+Pour une recherche dans les archives, vous devrez charger les opérations de l'archive par un \cmds{double-clic gauche} sur la ligne d'archive. 
+
+
+\section{Outil de tri\label{search-sort}}
 
 La liste des opérations d'un compte et la liste des opérations planifiées permettent de faire des tris, basés sur un seul critère de tri à la fois. La méthode est décrite :
 
@@ -27,33 +282,24 @@ La liste des opérations d'un compte et la liste des opérations planifiées per
 Une fois la liste triée, vous pouvez identifier plus rapidement l'opération qui vous intéresse.
 
 
-\section{Recherche dans les tiers, catégories ou imputations budgétaires\label{search-simple} }
 
+\section{Recherche par état\label{search-report}}
 
-Si vous recherchez une opération dont vous connaissez le tiers, la catégorie ou l'imputation budgétaire, procédez comme suit :
+Si les méthodes ci-dessus ne conviennent pas, une recherche plus élaborée passe par la création d'un état spécifique à cette recherche. Pour cela vous pouvez utiliser:
 
 \begin{itemize}
-	 \item ouvrez l'onglet tiers, catégorie ou imputation budgétaire selon le cas ;
-	 \item sélectionnez une ligne quelconque ;
-	 \item tapez au clavier le ou les premiers caractères du tiers, catégorie ou imputation budgétaire recherché : ils s'affichent alors dans une petite fenêtre en bas et à droite du pavé des détails, et la sélection se place sur la ligne du terme recherché ;
-	 \item déroulez le contenu de cette sélection pour afficher ses opérations ;
-	 \item double-cliquez sur l'opération recherchée : la liste des opérations du compte concerné s'affiche, dans laquelle l'opération s'affiche sur \colorbox{red}{fond rouge}.	 	 	 
+	\item \menus{Éditer - Rechercher} de la barre de menu;
+	\item le raccourci-clavier \keys{Ctrl+F};
+	\item dans l'onglet \menus{États}, créer un \menus{Nouvel état} pré-formaté \menus{Rechercher}.
 \end{itemize}
+qui créera un état pré-formaté \menus{Rechercher}
+
+Grisbi affiche alors la fenêtre de \menus{Propriétés de l'état} avec le champ \menus{Dates} et l'\menus{Année en cours} pré-sélectionnés (surlignés en \colorbox[RGB]{245,155,155}{rose foncé}).
+
 
 %espace pour changement de thème
 \vspacepdf{2mm}
-
-Pour plus de détails, reportez-vous respectivement aux sections \vref{thirdparties-list}, \menus{Liste des tiers}, \vref{categories-list}, \menus{Liste des catégories et des sous-catégories}, ou \vref{budgetarylines-list}, \menus{Liste des imputations budgétaires} et suivantes.
-
-
-\section{Recherche par états\label{search-advanced} }
-
-
-Si la méthode ci-dessus ne convient pas, une recherche plus élaborée passe par la création d'un état spécifique à cette recherche. Pour cela vous pouvez utiliser l'état pré-formaté \menus{Recherche}, qui vous affichera toutes les informations de toutes les opérations pour tous les comptes de  l'année en cours.
-
-%espace pour changement de thème
-\vspacepdf{2mm}
-Il vous faudra probablement ajuster le choix dans la date, et préciser d'autres critères, tels un montant (qui doit être affecté d'un signe \frquote{moins} pour une dépense) ou une \indexword{chaîne de caractères}\index{chaîne de caractères} à rechercher. 
+Il vous faudra probablement ajuster le choix dans la date, et préciser d'autres critères, tels un montant (qui doit être affecté d'un signe \frquote{-} pour une dépense) ou une \indexword{chaîne de caractères}\index{chaîne de caractères} comme texte à rechercher. 
 
  % espace avant Attention ou Note  : 5 mm
 \vspacepdf{2mm}
@@ -61,7 +307,9 @@ Il vous faudra probablement ajuster le choix dans la date, et préciser d'autres
 
 %espace pour changement de thème
 \vspacepdf{2mm}
-Une fois l'opération trouvée dans l'état, et si les opérations sont configurées comme \indexword{cliquables}\index{opération !cliquable} (voir le paragraphe \vref{reportscreation-display-transactions-clickable}, \menus{Opérations cliquables}), cliquez sur sa ligne pour afficher directement le détail de l'opération.
+Une fois l'opération trouvée dans l'état,
+% et si les opérations sont configurées comme \indexword{cliquables}\index{opération!cliquable} (voir le paragraphe \vref{reportscreation-display-transactions-clickable}, \menus{Opérations cliquables}),
+ cliquez sur sa ligne pour afficher directement le détail de l'opération dans la liste des opérations du compte.
 
 %espace pour changement de thème
 \vspacepdf{2mm}
